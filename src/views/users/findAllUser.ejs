@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User List</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+</head>
+<body>
+    <div class="container">
+        <h1 class="my-4">User List</h1>
+        <table class="table table-striped table-bordered">
+            <thead class="thead-dark">
+                <tr>
+                    <th>Email</th>
+                    <th>First Name</th>
+                    <th>Last Name</th>
+                    <th>Address</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% for(let i=0; i < dataList.length; i++) { %>
+                    <tr>
+                        <td><%= dataList[i].email %></td>
+                        <td><%= dataList[i].firstName %></td>
+                        <td><%= dataList[i].lastName %></td>
+                        <td><%= dataList[i].address %></td>
+                        <td>
+                            <a href="/edit-crud?id=<%= dataList[i].id %>" class="btn btn-warning btn-sm">Edit</a>
+                            <a href="/delete-crud?id=<%= dataList[i].id %>" class="btn btn-danger btn-sm">Delete</a>
+                        </td>
+                    </tr>
+                <% } %>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
